@@ -1,0 +1,1 @@
+console.log("Hello ".concat("Yangon")),document.getElementById("app").textContent=function(){return"Hello ".concat(arguments.length>0&&void 0!==arguments[0]?arguments[0]:"Thailand")}("Myanmar");

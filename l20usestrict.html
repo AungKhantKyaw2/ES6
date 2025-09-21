@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Use Strict</title>
+</head>
+<body>
+    <script type="text/javascript">
+     //use strict
+     //=>Prevent 
+     //x=10;
+    // console.log(x);//10
+
+     "use strict";
+    y=20;
+   console.log(y);//Uncaught ReferenceError x is not defined
+    
+    //function greet(){
+   //     console.log(this);//Window
+  //  }
+ //   greet();
+
+//=> Prevent this from referring to Global Project
+//"use strict";
+
+//function sayhi(){
+  //  console.log(this);
+//}
+//sayhi();// undefined
+
+//=>Prevent
+
+  //const student ={
+ //   name : "Su Su",
+   // name : "Aung Aung"
+    
+//  };
+  //console.log(student.name);// Aung Aung
+
+ // "use strict";
+ // const staffs={
+ //   name:"Su Su",
+ //   name:"Aung Aung"
+ // };
+
+  //console.log(staffs);//Aung Aung 
+
+  class Mobile{
+      brand=()=>{
+      console.log(this);
+    }
+  }
+
+  //Method Call
+  const mobileObj = new Mobile();
+  mobileObj.brand();//Mobile {brand: ƒ}
+  //Function call
+   const getmobilebrand = mobileObj.brand;
+   getmobilebrand();//Mobile {brand: ƒ}
+
+
+  "use strict";
+  class Phone {
+      brand=()=>{
+        console.log(this);
+      }
+  }
+
+  const phoneObj = new Phone();
+
+  //Method call
+  phoneObj.brand();//Phone {brand: ƒ}
+
+  //Function call
+  const getphonebrand =phoneObj.brand;
+  getphonebrand();//Phone {brand: ƒ}
+
+
+  //"use strict"
+
+</script>
+</body>
+</html>

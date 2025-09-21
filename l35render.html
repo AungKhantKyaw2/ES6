@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<script>
+    const student={
+        name:'Aung Kyaw',
+        age:19,
+        subjects:['Myanmar','English','Maths','Physics','Chemistry','Biology']
+    };
+
+    const htmlone=`
+    <div>
+        <h3>${student.name}</h3>
+        <p>${student.age}</p>
+        <ul>
+            <li>${student.subjects[0]}</li>
+            <li>${student.subjects[1]}</li>
+            <li>${student.subjects[2]}</li>
+            <li>${student.subjects[3]}</li>
+            <li>${student.subjects[4]}</li>
+            <li>${student.subjects[5]}</li>
+       </ul>    
+    </div>`;
+
+   document.write(htmlone);
+
+
+    function myrender(courses){
+        return `
+        <ul>${courses.map(course=>`<li>${course}</li>`).join(' ')}</ul>`;
+    }
+
+const htmltwo=`
+   <div>
+    <h3>${student.name}</h3>
+    <p>${student.age}</p>
+    ${myrender(student.subjects)}
+    </div>
+`;
+document.write(htmltwo);
+</script>
+    
+</body>
+</html>

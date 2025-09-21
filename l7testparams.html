@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Parameter/Rest Operator</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+    //Rest Parameter(....)
+    //Note :: can't set first and between
+
+    function city(val){
+        return val;
+    }
+    console.log(city());// undefined
+    console.log(city('Yangon'));//Yangon
+    console.log(city('Yangon','Mandalay','Bago'));//Yangon
+
+    function country(...val){
+        return val;
+    }
+
+    console.log(country());
+    console.log(country('Myanmar'));//['Myanmar']
+    console.log(country('Myanmar','Thailand','Indonesia'));//(3) ['Myanmar', 'Thailand', 'Indonesia']
+    function place(first,second,...vals){
+        return vals;
+    }
+
+    console.log(place());
+    console.log(place('Chaungtar'));
+    console.log(place('Chaungtar','Nagpali','Ngwe Saung'));  
+
+    function getinfo(first,last,...cities){
+        console.log("This is the first name=",first);
+        console.log("This is the last name=",last);
+        console.log("THis is the cities =",cities.join(','));
+    }
+
+    getinfo();//
+    getinfo('aung','kyaw','Yangon');// This is the first name= aung This is the last name= kyaw THis is the cities = ['Yangon']
+    getinfo('su','yee','yangon','Myanmar','Asia');//This is the first name= su l7testparams.html:38 This is the last name= yee  l7testparams.html:39 THis is the cities = (3) ['yangon', 'Myanmar', 'Asia']
+
+  function sumresult(...nums){
+    let total =0;
+    for(const num of nums){
+        total +=num;
+    }
+    return total;
+  }
+  console.log(sumresult(10,20,30,40,50));//150
+
+  function totalresult(...nums){
+    const total= nums.reduce((total,curr)=>{
+        total +=curr;
+        return total;
+    });
+  }
+  console.log(sumresult(10,20,30,40,50));//150
+ 
+  //6RP
+</script>
+    
+</body>
+</html>

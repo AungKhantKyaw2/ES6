@@ -1,0 +1,40 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding :0;
+    margin: 0;
+}
+
+input{
+    width: 100%;
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+}
+
+input:focus{
+    outline: none;
+}
+
+.btn{
+    width: 100%;
+    background-color: steelblue;
+    color: white;
+    border:none;
+    padding: 8px 0;
+}
+
+#errors{
+    color: red;
+    line-height: 20px;
+    margin-top: 10px;
+}

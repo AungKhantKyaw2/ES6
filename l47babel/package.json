@@ -1,0 +1,22 @@
+{
+  "name": "l47babel",
+  "version": "1.0.0",
+
+  "main": "index.js",
+  
+  "scripts": {
+    "build":"babel index.js -o output/index.js",
+    "watch":"babel index.js -o output/index.js --watch"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@babel/cli": "^7.28.0",
+    "@babel/core": "^7.28.0",
+    "@babel/preset-env": "^7.28.0"
+  },
+  "babel":{
+    "presets":["@babel/preset-env"]
+  }
+}

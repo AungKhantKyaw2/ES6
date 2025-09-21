@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This Keyword</title>
+</head>
+<body>
+    <script type="text/javascript">
+   //this keyword(static scope,lexical scope)
+  console.log(this);
+
+
+  function morning(){
+    console.log("good morning");
+    console.log(this);
+
+  }
+  morning();//
+
+  const afternoon= function(){
+    console.log("Good Afternoon");
+    console.log(this);
+  }
+  afternoon();
+//=> Fat arrow function
+  const evening=()=>{
+    console.log("Good evening");
+    console.log(this);//Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+  }
+
+  evening();
+
+
+  setTimeout(function(){
+    console.log("Good Night");
+    console.log(this);//Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+  },3000);
+
+  setTimeout(()=>{
+    console.log("Good Bye");
+    console.log(this);//Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+  },3000);
+
+
+  function outside(){
+    let outerval= "outer value";
+
+    function inside(){
+           console.log(outerval);//can use ouside variable
+           console.log(this);//Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+           console.log(this.outerval);//undefined
+    }
+    const inner=()=>{
+        console.log(outerval);//can use outside variable
+        console.log(this);//Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+        console.log(this.outerval);//undefined
+    }
+    inside();
+    inner();
+  }
+  outside();
+
+  //=> For Object
+//   Name Less Regular Function = this Work      NRW
+//   Name Less Arrow Function= this  Not work    NAN
+// Callback Regular Function = this not work    CRN
+//Callback Arrow Function = this work            CAW
+
+const obj1={
+    name:"kyaw kyaw",
+    age:30,
+    city:"yangon"
+    ,
+    myfun1:function(){
+        console.log(this);//{name: 'kyaw kyaw', age: 30, city: 'yangon', myfun1: ƒ, myfun2: ƒ}
+    },
+    myfun2:()=>{
+        console.log(this);////Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+    }
+}
+
+obj1.myfun1();//{name: 'kyaw kyaw', age: 30, city: 'yangon', myfun1: ƒ, myfun2: ƒ}
+obj1.myfun2();//Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+  const obj3={
+
+    name:"Tun Tun",
+    city:"MawlaMyaine",
+    job:"Engineer",
+    salary:500000,
+
+    getname: function(){
+           const funone=function(){
+             console.log(name);//empty
+             console.log(this);//
+             console.log(this.name);//empty
+           }
+
+           funone();
+    },
+    getcity: function(){
+
+        const funtwo=()=>{
+            console.log(this);//{name: 'Tun Tun', city: 'MawlaMyaine', job: 'Engineer', salary: 500000, getname: ƒ, …}
+            // console.log(city);//city not defined
+            console.log(this.city);//Mawlamyaine
+        }
+        funtwo();
+
+
+    },
+    getjob:()=>{
+          const funthree=function(){
+            console.log(this);//Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+            // console.log(job);//l12this.html:115 Uncaught ReferenceError: job is not defined
+            // console.log(this.job);//undefined
+          }
+          funthree();
+    },
+//Note: NAN>CAW = this is not working
+    getsalary:()=>{
+          const funfour=()=>{
+           // console.log(this);//Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+          //  console.log(salary);//l12this.html:124 Uncaught ReferenceError: salary is not defined
+            // console.log(this.salary);//undefined
+          }
+          funfour();
+     }
+        
+  }
+ 
+  obj3.getname();
+  obj3.getcity();
+  obj3.getjob();
+  obj3.getsalary();
+  //gmail address
+   
+
+  // => let and const are not added value to window global scope
+  //{In Terminal}
+  // var name="aung Aung"
+  // name; // aung aung 
+  // window.name; //aungaung
+  // window;//extend window > name (yes)
+
+    // var city="Yangon"
+  // name; // Yangon 
+  // window.city; // Yangon
+  // window;//extend window > city (yes)
+
+
+    // let fullname="su su"
+  // fullname; // su su
+  // window.fullname; // undefined
+  // window;//extend window > fullname (no)
+
+      // let country"Myanmar"
+  // country; // Myanmar
+  // window.country; // undefined
+  // window;//extend window > country (no)
+
+
+      //const age =25;
+  // age; //25
+  // window.age; // undefined
+  // window;//extend window > age (no)
+
+  const items={
+    product:"iPhone 16",
+    price:2000,
+    info:function(){
+      return `${this.product} Price is base on ${this.price} USD`;
+    },
+    discount:()=>{
+       return `Use ${this.price} USD for ${this.product}! Get 20% cash back!`;
+    },
+  }
+
+  console.log(items);
+  console.log(items.info());//iPhone 16 Price is base on 2000 USD
+  console.log(items.discount());//Use undefined USD for undefined! Get 20% cash back!
+
+  const group={
+    memmbers:['aung aung','su su'],
+    groupname:"Frontend Designer",
+
+    groupmembers:()=>{
+        console.log(`There are 2 members on this ${this.groupname} group`);
+    },
+
+    groupinfo:function(){
+      return this.memmbers.map(member=>{
+      console.log(`${member} is on ${this.groupname} group`);
+      });
+
+    },
+   
+    // groupsay: function(){
+    //   return this.memmbers.map(function(member){
+    //     console.log(`${member} is key person on this ${this.groupname} group `);
+    //   })
+
+    //   },
+    groupsay: function(){
+  
+      return this.memmbers.map(function(member){
+      console.log(`${member} is key person on this ${this.groupname} group `);
+      });
+    },
+ 
+
+    }
+ 
+  
+  //  function mem(){
+  //     return group.memmbers.map(function(member){
+  //       console.log(`${member} is key person on this ${this.groupname} group `);
+  //     })
+
+  //     }
+   
+   
+
+  console.log(group);
+  group.groupmembers();//There are 2 members on this undefined group
+  group.groupinfo();//su su is on Frontend Designer group
+  group.groupsay();//aung aung is key person on this undefined group  l12this.html:207 su su is key person on this undefined group   
+  const inventory=[
+    {title:"Redbull",price:2500},
+    {title:"RSponsor",price:1500}
+  ];
+
+  function createitem(inventory){
+    return {
+      inventory,
+      itemvalue:function(){
+        return this.inventory.reduce((total,curr)=>{
+          total+= curr.price;
+          return total;
+        },0);
+      }
+    }
+  }
+
+  const getresult= createitem(inventory);
+  console.log(getresult);
+  console.log(getresult.itemvalue());//4000
+  </script>
+</body>
+</html>
+
+
+//20ST

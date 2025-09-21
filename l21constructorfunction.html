@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>constructor function</title>
+</head>
+<body>
+    <script type="text/javascript">
+    //=> constructor function
+
+    //=> (i) Factory Function
+
+    function info(val){
+        return{
+             name:val,
+
+             job:function(){
+                console.log(`${val} is Frontend Web Designer`);
+             }
+        }
+    }
+
+       const getinfo = info("Aung Aung");
+       console.log(getinfo);//{name: 'Aung Aung', job: ƒ}
+       console.log(getinfo.name);//Aung Aung
+       getinfo.job();//Aung Aung is Frontend Web Designer
+
+       //=>(i) Constructor Function
+ //Method 1
+       function Phone(brand){
+         this.brand = brand;
+         
+         this.like = function(){
+
+            console.log(`I love ${brand}`);
+         }
+         console.log(this);// 
+       }
+
+       const phoneObj = new Phone("i phone");
+       console.log(phoneObj);//Phone {brand: 'i phone', like: ƒ}
+       console.log(phoneObj.brand);//i phone
+       phoneObj.like();//I love i phone
+
+       const getobjkeys=Object.keys(phoneObj);
+       console.log(getobjkeys);//(2) ['brand', 'like']
+
+
+       const getobjvalues =Object.values(phoneObj);
+       console.log(getobjvalues);//(2) ['i phone', ƒ]
+
+       //Adding Properties
+
+       phoneObj.madeby = "China";
+       phoneObj["osversion"] ="IOS 18";
+       phoneObj.price={
+           pro:1000,promax:1500
+       };
+
+       phoneObj.colors = function(){
+               console.log("All color are the same price");
+       };
+       phoneObj.status =(status)=>{
+             console.log("Status good",status);
+       };
+    console.log(phoneObj);
+    phoneObj.status("good");
+
+
+    //Delete Properties
+    delete phoneObj.madeby;
+    delete phoneObj.colors
+
+    console.log(phoneObj);
+
+    //Method 2
+         const Computer = new Function('brand',
+         `this.brand =brand;this.like=function(){console.log("I love computer");}
+         `);
+
+         const computerObj = new Computer("Dell");
+
+         console.log(computerObj);
+         console.log(computerObj.brand);
+         computerObj.like();
+
+         console.log(Phone.name);
+         console.log(Computer.name);
+
+         
+         console.log(Phone.length);
+         console.log(Computer.length);
+
+         for(key in computerObj){
+             console.log(key);
+             
+             console.log(key,computerObj[key]);
+            
+            if(typeof computerObj[key]!== "function"){
+                console.log(key, computerObj[key]); //
+            }
+         }
+        
+         //Check Properties name exists or not
+      if("brand" in computerObj)
+      {
+        console.log("Yes, computerObj has a brand keyname")
+      }
+       else{
+        console.log("No");
+       }
+
+
+</script>
+</body>
+</html>

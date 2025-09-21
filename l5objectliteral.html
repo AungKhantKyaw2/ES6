@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objectliteral</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+     const obj = {
+      name:"Aung Aung",
+      birthday:2000,
+      age:20
+    }
+    obj.city="yangon";
+   let obj1 = obj;
+    console.log(obj);//{name: 'Aung Aung', birthday: 2000, age: 20, city: 'yangon'}
+    console.log(obj1);//{name: 'Aung Aung', birthday: 2000, age: 20, city: 'yangon'}
+    obj1.hobby= "sport";
+    console.log(obj);//{name: 'Aung Aung', birthday: 2000, age: 20, city: 'yangon', hobby: 'sport'}
+    console.log(obj1);//{name: 'Aung Aung', birthday: 2000, age: 20, city: 'yangon', hobby: 'sport'}
+    obj.age = 30;
+    console.log(obj);//{name: 'Aung Aung', birthday: 2000, age: 30, city: 'yangon', hobby: 'sport'}
+    console.log(obj1);//{name: 'Aung Aung', birthday: 2000, age: 30, city: 'yangon', hobby: 'sport'}
+    
+     console.log(Object.keys(obj)); //(5) ['name', 'birthday', 'age', 'city', 'hobby']
+     console.log(Object.values(obj));//(5) ['Aung Aung', 2000, 30, 'yangon', 'sport']
+
+    let obj2 = obj1;
+    console.log(obj2);//{name: 'Aung Aung', birthday: 2000, age: 30, city: 'yangon', hobby: 'sport'}
+    obj2.age = 40;
+    obj2.phone="0913133";
+    console.log(obj2);//{name: 'Aung Aung', birthday: 2000, age: 40, city: 'yangon', hobby: 'sport', …}
+  
+    const employees= {
+        name:"yu yu",
+        position:"Graphic Designer",
+        salary:700000
+    }
+
+    console.log(employees.name);
+    console.log(employees.position);
+    console.log(employees.salary);
+
+    const {name,salary,position}= employees;
+    console.log(name);
+    console.log(salary);
+    console.log(position);
+
+const employers={
+      fullname:"Thuzar Aung",
+      company:"ABC C0.,LTd",
+      address:"Yangon",
+      posts:{
+          officestaff:{
+           gender:"Female",
+           salary:600000
+          },
+        driver:{
+          gender:"Male",
+          salary:400000
+        }
+      },
+
+      linlk:{
+        social:{
+            gmail:"hr@abc.com",
+            facebook:"https://facebook.com/abccompany"
+        }
+      }
+};
+
+const {fullname,company,posts,address}= employers;
+console.log(address);
+ console.log(fullname);
+ console.log(company);
+ console.log(posts.officestaff['gender'],posts.officestaff.salary);//Female 600000 600000
+ console.log(posts.driver.gender,posts.driver["salary"]);//Male 400000
+//  const {gmail,facebook}= employers.linlk.social;
+
+//  console.log(gmail);//hr@abc.com
+//  console.log(facebook);//https://facebook.com/abccompany
+//=> Rename or Alias(:)
+ const {gmail:email,facebook:media}= employers.linlk.social;
+// console.log(gmail);//Uncaught ReferenceError: gmail is not defined
+// console.log(facebook);//Uncaught ReferenceError: facebook is not defined
+console.log(email);//hr@abc.com
+console.log(media);//https://facebook.com/abccompany
+ 
+
+
+// =>Default Values
+
+
+const configs ={
+    width:300,
+    color:"Steelblue"
+};
+
+const {width=100,margin="10px",color,height=500
+}      =  configs
+
+console.log(configs);
+console.log(width);//300
+console.log(color);//Steelblue
+console.log(height);//500
+console.log(margin);//10px because orgin configs dont have the key margin , if have only take origin value of configs object
+
+"use strict";
+const {bg:background="white",p:padding="20px",flex}= {bg:"black",flex:"inline"};
+//console.log(p);//l5objectliteral.html:106 Uncaught ReferenceError: p is not defined
+//console.log(bg);//l5objectliteral.html:106 Uncaught ReferenceError: b is not defined
+console.log(background);
+console.log(padding);
+console.log(flex);
+
+// ==> Nested Destructring
+
+const student={
+    name:"Yadanar",
+    address:{
+      city:"Bago",
+      country:"Myanmar"  
+    }
+};
+
+const {address:{city,country}}= student;
+console.log(city);//Bago
+console.log(country);//Myanmar
+
+</script>
+    
+</body>
+</html>

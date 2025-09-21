@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set</title>
+</head>
+<body>
+    <script type="text/javascript">
+
+//Set object
+const color=["red","green","blue","red","blue"];
+console.log(color);//
+console.log(typeof color);//
+console.log(color.length);//
+
+
+   //Remove Duplicate  from an Array
+const colorset= new Set(color);
+console.log(colorset);//
+console.log(colorset.size);//
+
+console.log(typeof color,typeof colorset);//
+
+//Set() to Array
+
+const colorarrs=Array.from(colorset);
+console.log(colorarrs);//
+
+const colourarrs=[...colorset];
+
+console.log(colourarrs);//
+
+
+const names= new Set();
+names.add("Aung Aung");
+names.add("kyaw");
+names.add("yu yu").add("nu nu").add("hal hal");
+
+console.log(names);//Set(5) {'Aung Aung', 'kyaw', 'yu yu', 'nu nu', 'hal hal'}
+console.log(names.size);//5
+console.log(names[0]);//undefined
+
+
+names.forEach(name=>{
+    console.log(name);//Aung Aung kyaw yu yu nu nu hal hal
+})
+
+let students =new Set();
+students.add("hla hla").add("nu nu").add("yoon yoon");
+students.add("aung aung").add("kyaw kyaw").add("zaw zaw");
+
+console.log(students);//Set(6) {'hla hla', 'nu nu', 'yoon yoon', 'aung aung', 'kyaw kyaw', …}
+console.log(students.size);//6
+
+console.log(students.has("nu nu"));//true
+console.log(students.has("Nu Nu"));//false
+
+students.delete("nu nu");
+
+console.log(students);//Set(5) {'hla hla', 'yoon yoon', 'aung aung', 'kyaw kyaw', 'zaw zaw'}
+console.log(students.size);//5
+
+students.clear();
+console.log(students);//Set(0) {size: 0}
+console.log(students.size);//0
+
+    </script>
+</body>
+</html>
+
+
+//20ST

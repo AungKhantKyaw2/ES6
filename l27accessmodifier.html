@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Modifiers</title>
+</head>
+<body>
+    <script type="text/javascript">
+        //=> Public Property & Methods
+         class student{
+
+            constructor(name,age){
+                this.name=name;   // public property
+                this.age =age; 
+                 
+            }
+            // public method
+            greet(){
+                return `My name is ${this.name}. I am ${this.age} years old`;
+            }
+
+         }
+
+       
+
+         class Employee extends student{
+
+            constructor(name,age,jobtitle){
+                super(name,age);// Call the parent class constructor
+                this.jobtitle= jobtitle;//additonal public property
+
+            }
+
+            employeeinfo(){
+                //return `${this.greet()} , My job titile is ${this.jobtitle}`;
+                return `My name is ${this.name}. I am ${this.age} years old., My job title is ${this.jobtitle}`;
+            }
+        
+         }
+        
+        
+
+         const studentobj= new student("Hsu Hsu", 20);
+         console.log(studentobj);
+
+         console.log(studentobj.name);
+         console.log(studentobj.age);
+         console.log(studentobj.greet());
+
+         const employeobj = new Employee("Hsu Hsu",25,"Manager");
+         console.log(employeobj);
+
+         console.log(employeobj.name);
+         console.log(employeobj.age);
+         console.log(employeobj.employeeinfo());
+
+
+
+
+         //=> Private Properties & Methods
+
+         class BankAccount{
+            #balance ; // Private Property
+         
+          constructor(name,balance){
+            this.name =name;
+            this.#balance =balance;
+
+          }
+          deposit(amount){
+            this.#balance += amount;
+          }
+          getbalance(){
+             return `Main Balance = ${this.#balance} USD`;
+          }
+        }
+
+        const bankaccountObj = new BankAccount("Tun Tun", 1000);
+        console.log(bankaccountObj);//
+
+        console.log(bankaccountObj.name);
+        console.log(bankaccountObj.balance);//undefined
+        //console.log(bankaccountObj.#balance);// Error
+
+        console.log(bankaccountObj.getbalance());
+        
+        bankaccountObj.deposit(800);
+        console.log(bankaccountObj.getbalance());
+        
+
+        //=>Protected Properties & Methods
+
+          class Vechicle{
+             constructor(brand,model,year){
+                  this.brand= brand;
+                  this.model= model;
+                  this._year = year;
+             }
+
+             getinfo(){
+                return `${this.brand} ${this.model} , ${this._year}`;
+             }
+          }
+          class Car extends Vechicle{
+                constructor(brand,model,year,engine){
+                    super(brand,model,year);
+                    this.engine =engine
+                }
+                getdetailinfo(){
+                    return `${this.getinfo()}, Engine is ${this.engine}`;
+                    return `${this.brand} ${this.model},${this._year}, Engine is ${this.engine}`;
+                }
+          }
+
+          const carobj = new Car("Toyota","Crown",2025,"EV");
+          console.log(carobj);
+
+          console.log(carobj.getdetailinfo());
+
+
+          console.log(carobj.brand);
+          console.log(carobj.model);
+          console.log(carobj._year); // Not recommended
+
+          //21AS
+    </script>
+</body>
+</html>
+<!-- 
+Modifier       Syntax      Inside Class    Subclass     Outside Class
+Public        this.name         Yes           Yes          Yes
+Private        #name            Yes            No           No
+Protected       _name           Yes             Yes         No -->
+

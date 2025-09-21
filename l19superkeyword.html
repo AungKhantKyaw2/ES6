@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUper Keyword</title>
+</head>
+<body>
+    <script type="text/javascript">
+     //super Keyword
+        class  Person{
+        constructor(name,age){
+        this.name= name;
+        this.age =age;
+        }
+        greet(){
+       console.log(`Hello, my name is ${this.name} and I am ${this.age} year old`);
+
+        }
+        }
+    
+    class Student extends Person{
+         constructor(name,age,city){
+            super(name,age); // calls the parent class construcctor
+             this.name = name;
+              this.age = age;
+              this.city= city;
+         }
+         //Method ovveride
+         greet(){
+            super.greet();// Calls the parent class method again
+          console.log("hello sir! How are you");
+     
+             }
+         study(){
+        console.log(`My name is ${this.name} and I am ${this.age} years old. My hometown is ${this.city}`);
+
+         }
+    }
+
+        const PersonObj=new Person("Su Su",20);
+        console.log(PersonObj);
+        console.log(PersonObj.name);
+        console.log(PersonObj.age);
+      PersonObj.greet();
+
+      const studentObj=new Student("Su Su",20,'Man');
+      console.log(studentObj);
+      console.log(studentObj.name);
+      console.log(studentObj.age);
+     studentObj.study();
+     studentObj.greet();
+
+
+  
+</script>
+</body>
+</html>

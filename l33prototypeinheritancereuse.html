@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototype Inheritance reuse</title>
+</head>
+<body>
+    
+        <script type="text/javascript">
+            function Vehicle(color){
+                this.color =color;
+            }
+
+            Vehicle.prototype.vancar = function(){
+                return "This is van car";
+            }
+
+            function Bike(brand,colour){
+                Vehicle.call(this,colour);////call vehicle constructor
+                // this.colour = colour;
+                this.brand =brand;
+            }
+
+            // Method1 
+            // Bike.prototype = Object.create(Vehicle.prototype);
+            // Bike.prototype.constructor= Bike; 
+
+            //Method 2 (resue)
+            function extend(Parent,Child){
+                Child.prototype = Object.create(Parent.prototype);
+                Child.prototype.constructor =Child;
+            }
+            extend(Vehicle,Bike);
+            extend(Vehicle,Boat);
+
+            Bike.prototype.vancar=function(){
+                return "This is EV car =Method override";
+            }
+            //Note:: must extend prototype member after inheritance
+            Bike.prototype.ebike=function(){
+                return "This is eebike";
+            }
+
+            function Boat(brand,color){
+                Vehicle.call(this,color); //call vehicle constructor
+                this.brand = brand;
+            }
+
+            // Boat.prototype = Object.create(Vehicle.prototype);
+            // Boat.prototype.constructor=Boat;
+
+             //Note:: must extend prototype member after inheritance
+             Boat.prototype.eboat=function(){
+                return "This is EBoat";
+            }
+
+            const vehicleObj = new Vehicle("black");
+            const bikeObj = new Bike("marin","red");
+            const BoatObj= new Boat("searay","steelblue");
+            console.log(vehicleObj);
+            console.log(vehicleObj.color);//balck
+            console.log(vehicleObj.vancar());//This is van car
+
+            console.log(bikeObj);
+            console.log(bikeObj.brand);//marin
+            console.log(bikeObj.color);//red
+            console.log(bikeObj.vancar());//This is EV car =Method override
+            console.log(bikeObj.ebike());
+
+
+            console.log(BoatObj);
+            console.log(BoatObj.brand);
+            console.log(BoatObj.color);
+            console.log(BoatObj.vancar());
+            
+            console.log(BoatObj.eboat());
+
+
+            const vehicles=[
+                new Bike("margin","green"),
+                new Boat("sea ray","blue")
+            ];
+
+            for(let vehicle of vehicles){
+                console.log(vehicle.vancar());//This is EV car =Method override This is van car
+            }
+</script>
+</body>
+</html>

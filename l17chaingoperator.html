@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optional Chaining Operator</title>
+</head>
+<body>
+    <script type="text/javascript">
+              //  Optional Chaining Operator (?.)//Avoiding errors
+      //Syntax 
+      //Object?property
+      //object ? [expression]
+      //object ?.method()
+
+      //=>Accessing Object Properties
+
+      let students={
+        name:"Aye Aye",
+        address:{
+           city:"Yangon",
+           country:"Myanmar"
+        }
+     };
+ 
+      console.log(students.name ? students.name :"no data");//Aye Aye
+     console.log(students?.name);//Aye Aye
+     //console.log(students.contact.phone ? students.contact.phone:"no data");//l17 chainingoperator.html:31 Uncaught TypeError: Cannot read properties of undefined (reading 'phone')
+     console.log(students?.contact?.phone);//Undefined
+
+     console.log(students?.address?.city);//Yangon
+
+     //=>Accessing Arrary Elements
+
+     let staffs=[
+        {name:"Bo Bo"},
+        null,
+        {name:"Mi Ni"},
+        undefined
+     ];
+
+     console.log(staffs[0]?.name);//Bo Bo
+     console.log(staffs[1]?.name);//undefined
+     console.log(staffs[2]?.name);//Mi Ni
+     console.log(staffs[3]?.name);//undefined
+    // console.log(staffs[10].name);//l17chaingoperator.html:46 Uncaught TypeError: Cannot read properties of undefined (reading 'name') at l17chaingoperator.html:46:29
+
+
+
+    //=> Calling Method 
+    let employees ={
+        sayhi(){
+            return "Hello Boss!";
+        }
+    }
+    console.log(employees?.sayhi());//Hello Boss!
+  //console.log(employees.saygoodbye());//l17chaingoperator.html:46 Uncaught TypeError: Cannot read properties of undefined (reading 'name') at l17chaingoperator.html:46:29
+    console.log(employees?.saygoodbye?.());//undefined
+
+     //=> Accessing Dynamic Properties
+    
+    let users ={
+        setting:{
+            theme : "dark mode"
+        }
+    };
+
+    let key ="theme";
+    console.log(users?.setting?.theme);//dark mode
+    console.log(users?.setting?.[key]);//dark mode
+    console.log(users?.config?.[key]);//dark mode
+
+    //=>OCO (?.) with Coalescing Operator(??)
+
+    let worker ={
+       nrc:"10/MaLaMa(N)12345",
+       passport: null
+    };
+    
+     let getnrc =worker?.nrc ?? "No NRC"
+     console.log(getnrc);//10/MaLaMa(N)12345
+
+     let getpasswort = worker?.passport ?? "No passport"
+     console.log(getpasswort);//No passport
+
+     //let getpassporttype =worker.passport.type ??"PV";
+    // console.log(getpassporttype); //l17chaingoperator.html:86 Uncaught TypeError: Cannot read properties of null (reading 'type')  at l17chaingoperator.html:86:43
+     let getpassporttype =worker?.passport?.type ?? "PV";
+     console.log(getpassporttype);//PV
+    
+
+
+
+    </script>
+</body>
+</html>

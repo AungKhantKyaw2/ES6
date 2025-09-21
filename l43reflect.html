@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflect API</title>
+</head>
+<body>
+    
+<script type="text/javascript">
+   //Reflect AOI
+
+   //Reflect.get , Reflect.set
+
+   const user={
+      name:"Hsu Hsu",
+      age:25
+   };
+
+   console.log(user.name);// Hsu Hsu
+   console.log(Reflect.get(user,"name")); //Hsu Hsu
+
+
+
+   Reflect.set(user,"age",30);
+   console.log(user.age);//30
+
+
+   //=>Reflect.ownKeys ,Reflect.has
+
+   const staff={
+    name:"Aye Aye",
+    age:20,
+    city:"Yangon"
+   };
+
+   console.warn(Reflect.ownKeys(staff));// ['name', 'age', 'city']
+
+   console.log("name" in staff);//true
+   console.log(Reflect.has(staff,"name"));//true
+
+
+   //Reflect.construct(classobj,[parameter])
+
+   function Employee(name){
+    this.name = name;
+   }
+
+
+   const employeeObj =Reflect.construct(Employee,['Tun Tun']);
+   console.log(employeeObj);
+   console.log(employeeObj.name);//Tun Tun
+
+   //=>Reflect.defineProperty
+   const obj ={};
+
+   Reflect.defineProperty(obj,"age",{
+        value:30,
+        writable:true,
+        enumerable:true,
+        configurable:true
+   });
+   console.log(obj);
+   console.log(obj.age);//30
+
+
+
+   class Person{
+    constructor(name){
+        this.name =name
+    }
+   }
+
+   let personObj1 = new Person("Su Su");
+   console.log(personObj1);
+
+   let personObj2 =Reflect.construct(Person,['Aung Kyaw']);
+   console.log(personObj2);
+
+   console.log(Reflect.getPrototypeOf(personObj1)=== Person.prototype);//true
+   console.log(Reflect.getPrototypeOf(personObj2)=== Person.prototype);//true
+
+
+    //=>Reflect.getOwnPropertyDescriptor(obj,property)
+
+    const owners ={
+        name:"Hsu Hsu"
+    };
+
+    const descripter = Reflect.getOwnPropertyDescriptor(owners,"name");
+
+    console.log(descripter);//{value: 'Hsu Hsu', writable: true, enumerable: true, configurable: true}
+
+// => Reflect.deleteProperty(obj,property)
+    const users = {
+        name:"Tun Tun",
+        age:25,
+        city:"Mandalay"
+    }
+
+    delete users.age;//
+    console.log(users);//{name: 'Tun Tun', city: 'Mandalay'}  old way
+    Reflect.deleteProperty(users,"city");
+    console.error(users);//{name: 'Tun Tun'}
+
+
+    //=>Reflect.preventExtensions(obj),Reflect.isExtensible(obj)
+    const staffs={
+        name:"Yu Yu",
+        age:20
+    };
+
+    Reflect.preventExtensions(staffs);
+
+    console.log(Reflect.isExtensible(staffs));//false
+
+    staffs.city = "Bago";// This will not be added
+
+    console.log(staffs);//{name: 'Yu Yu', age: 20}
+
+
+    //Reflect.setPrototypeOf(target object, prototype object)
+
+    const objone={
+        greet(){
+            console.log("Hello i am greet method from objone");
+        }
+
+        
+    }
+
+    class People{
+        constructor(name){
+            this.name = name;
+        }
+    }
+
+    const peopleObj = new People("Kyaw Kyaw");
+    
+    console.log(peopleObj);
+
+    console.log(Object.getPrototypeOf(peopleObj));
+
+    Reflect.setPrototypeOf(peopleObj,objone);
+
+    peopleObj.greet();//Hello i am greet method from objone
+
+    
+</script>
+    
+</body>
+</html>

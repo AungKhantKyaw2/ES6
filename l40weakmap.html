@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weakmap</title>
+</head>
+<body>
+    
+<script type="text/javascript">
+   
+    //=>Public properties & method
+
+    class Car{
+        constructor(brand,color){
+            //public property
+            this.brand =brand;
+            this.color= color;
+        }
+
+    //public method 
+    startengine()
+{
+    console.log(`${this.brand} engine started`);
+}  
+  }
+  const carObj = new Car("Toyota","Red");
+
+  console.log(carObj.brand);//Toyota
+  console.log(carObj.color);//Red
+  carObj.startengine();//Toyota engine started
+
+
+  //=>Private properties & method
+
+  class Person {
+    //private property
+    #name;
+
+    constructor(name){
+        this.#name = name;
+    }
+    
+
+    //private method
+    #getname(){
+        return `Family Name is =${this.name}`;
+    }
+    info(){
+        return this.#getname();
+    }
+
+  }
+  const personObj = new Person("Mon Mon");
+  console.log(personObj.name); //undefined
+//   console.log(personObj.#name); //Syntax Error
+  console.log(personObj.info()); //Family Name is =Mon Mon
+
+  //=>Protected properties & method
+
+  class Employee {
+    constructor(name){
+        //protected property
+        this._name =name;
+    }
+
+    //protected method
+    _report(){
+        console.log(`${this._name} is reporting progress`);
+    }
+
+    work(){
+        console.log(`${this._name} is working`);
+    }
+  }
+
+  class Manager extends Employee{
+    manage(){
+        this._report();
+        console.log(`${this._name} is managing the team`);
+    }
+  }
+
+const managerObj = new Manager("Tun Tun");
+// console.log(managerObj._name); //Tun Tun
+// console.log(managerObj._report());//Tun Tun is reporting progress
+managerObj.manage();//Tun Tun is reporting progress. Tun Tun  is managing the team.
+
+//=>WeakMap()
+
+//exe 1
+const _fullname = new WeakMap();
+
+class People{
+     constructor(name){
+          //protected property with weakMap
+    _fullname.set(this,name);
+     }
+
+     getname(){
+         return _fullname.get(this);
+     }
+
+     
+
+}
+
+const peopleObj = new People("Yoon Yoon");
+console.log(personObj._fullname);//undefined
+console.log(peopleObj.getname());//Yoon Yoon (method 1)
+
+console.log(_fullname.get(peopleObj));//Yoon Yoon (method 2) Note : direct WeakMap access(only possible inside the current file not use in other files)
+
+
+//exe 2
+ const _familyname = new WeakMap();
+
+ class Worker{
+    constructor(name){
+        _familyname.set(this,{name});
+    }
+    //getter property
+    get nameinfo(){
+        return _familyname.get(this).name;
+    
+
+    }
+ }
+ class Staff extends Worker{
+    greet(){
+        return `Hi , I am ${this.nameinfo}`;
+    }
+ }
+
+
+ const workobj = new Staff("Nu Nu");
+ console.log(workobj._familyname); //undefined
+// console.log(workobj.nameinfo()); //error , getter protery protected the method
+ console.log(workobj.greet());// Hi , I am Nu Nu
+
+ //exe 3
+
+    const _brandname=new WeakMap();
+    const _network= new WeakMap();
+    const _color =new WeakMap();
+
+    class Phone{
+        constructor(brand,network,color){
+            _brandname.set(this,brand);
+            _network.set(this,network);
+            _color.set(this,()=>{
+                return `My iPhone is ${color} color.`;
+            });
+        }
+
+        getbrandname(){
+            return _brandname.get(this);
+        }
+        getnetwork(){
+            return _network.get(this);
+        }
+        getcolor(){
+            return _color.get(this)();
+        }
+    }
+
+    const phoneObj = new Phone("I phone","5G","Rose");
+
+    console.log(phoneObj._brandname);//undefined
+    console.log(phoneObj.getbrandname());//i Phone
+    console.log(phoneObj.getnetwork());//5G
+    console.log(phoneObj.getcolor());//My iPhone is Rose color.
+
+    console.log(_brandname.get(phoneObj));
+    console.log(_network.get(phoneObj));
+    console.log(_color.get(phoneObj));
+
+
+
+    //exe4 
+
+    const privateprops = new WeakMap();
+    class Mobile{
+        constructor(brand,network,color){
+            privateprops.set(this,{
+                // private properties
+                brand:brand,
+                network:network,
+
+                // private method 
+                color:()=>{
+                    return `My Nokia is ${color} color`;
+                }
+            });
+        }
+
+        getbrandname(){
+            return privateprops.get(this).brand;
+        }
+        getnetwork(){
+            return privateprops.get(this).network;
+        }
+        getcolor(){
+            return privateprops.get(this).color();
+        }
+    }
+
+    const mobileObj= new Mobile("Nokia","4G","Black");
+
+    console.log(mobileObj._brandname);//undefined
+    console.log(mobileObj.getbrandname());//Nokia
+    console.log(mobileObj.getnetwork());//4G
+    console.log(mobileObj.getcolor());//My Nokia is Black color.
+
+
+</script>
+
+<!-- 2WM -->
+    
+</body>
+</html>

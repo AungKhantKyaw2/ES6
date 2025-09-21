@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>parameter Object</title>
+</head>
+<body>
+    <script type="text/javascript">
+  // Params & Destructing
+    const carobj={
+      brand:"Toyota",
+      model:"Crown",
+      engine:"Petrol",
+      gearbox:"auto"
+    };
+
+    function taxi1({brand="BMW",model="X9",engine="EV",gearbox="automatic",price="5100.000"}){
+      console.log({brand,model,engine,gearbox,price});
+
+    }
+
+    //taxi1();//error
+    taxi1(carobj);//Object 'X9' 'EV' 'automatic' '5100.000'
+
+    const  cararr=["Hinda","hondifit","hybrid","Auto"];
+
+    function taxi2([brand="BWM",model="X9",engine="EV",gearbox="automatic",price="5100.000",status="new"]){
+      console.log(brand,model,engine,gearbox,price,status);
+
+
+  
+    }
+        // taxi2();//Error
+        taxi2(cararr);//
+
+      
+</script> 
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proxy Object</title>
+</head>
+<body>
+    
+<script type="text/javascript">
+
+     //=>Syntax
+    //  const {proxy,revoke} =Proxy.revocable(target,handler)
+
+    //exe1 
+
+    let laptop={
+        brand:"dell",
+        model:"xeon"
+    };  
+
+    let laptopProxy = new Proxy(laptop,{
+
+        get(target,property){
+            if(property in target){
+                return target[property].toUpperCase();
+            }else{
+                return "access denied";
+            }
+        }
+    });
+
+    console.log(laptopProxy);//Proxy(Object) {brand: 'dell', model: 'xeon'}
+
+    console.log(laptopProxy.brand);//DELL
+    console.log(laptopProxy.model);//XEON
+    console.log(laptopProxy.price);//access denied
+
+    //exe 2 (one-time Key Fetch)
+
+    let desktop ={
+        brand:"dell",
+        model:"xeon"
+    };
+
+
+    let desktopRevokeProxy =Proxy.revocable(desktop,{
+
+        get(target,property){
+            if(property in target){
+                return target[property].toUpperCase();
+            }else{
+                return "access denied";
+         }
+        }
+    });
+
+    console.log(desktopRevokeProxy);//{proxy:Proxy(Object),revoke f}
+
+
+    const desktopRevokeObj = desktopRevokeProxy.proxy;
+
+    console.log(desktopRevokeObj.brand);//dell
+    console.log(desktopRevokeObj.model);//xeon
+   console.log(desktopRevokeObj.price);//access denied
+
+    desktopRevokeProxy.revoke();
+
+    // console.log(desktopRevokeObj.brand);//Cannot perform 'get' on a proxy that has been revoked
+    // console.log(desktopRevokeObj.model);//Cannot perform 'get' on a proxy that has been revoked
+    // console.log(desktopRevokeObj.price);// Cannot perform 'get' on a proxy that has been revoked
+
+    //exe3( one time Function Call)
+
+    function greeting(){
+        console.log("Hello Mandalay");
+    }
+
+    const {proxy,revoke} = Proxy.revocable(greeting,{
+
+        apply(target,thisArg,argumentList){
+           
+
+           
+            revoke();//Revoke after first call
+            
+            return target(...argumentList);
+        }
+    });
+
+    console.log(proxy);//Proxy(Function) {length: 0, name: 'greeting', prototype: {…}, arguments: null, caller: null}
+
+    console.log(typeof proxy);
+
+    proxy();//Hello Mandalay
+  
+    // proxy();// Cannot perform 'get' on a proxy that has been revoked
+  
+
+
+
+</script>
+    
+</body>
+</html>
+
+//11RP

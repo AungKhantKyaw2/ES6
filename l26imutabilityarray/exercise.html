@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immutability Array</title>
+</head>
+<body>
+    <script type="text/javascript">
+  //Immutability Array
+     const numarrs=[10,20,30,40];
+   
+     //Adding Item
+     const getindex= numarrs.indexOf(20);
+     console.log(getindex);//1
+
+     const addnorenums=[...numarrs.slice(0,getindex),50,...numarrs.slice(getindex)];
+     console.log(addnorenums);//[10, 50, 20, 30, 40]
+
+     //update item
+
+     const updated = numarrs.map(numarr=>(numarr===30 ? 60 : numarr));
+     console.log(updated);//[10, 20, 60, 40]
+
+
+     //Remove Item 
+     const removeitem = numarrs.filter(numarr=>numarr!==40);
+     console.log(removeitem);//[10, 20, 30]
+</script>
+</body>
+</html>

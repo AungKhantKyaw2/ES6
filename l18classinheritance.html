@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Inheritance</title>
+</head>
+<body>
+    <script type="text/javascript">
+     //Class Inheritance
+     class Person{
+        constructor(firstname,lastname,city){
+           this.firstname=firstname;
+           this.lastname=lastname;
+           this.location =city;
+        }
+
+        getfullname= title=>{
+            return `${title}.${this.firstname} ${this.lastname}`;
+        }
+
+     }
+
+   class Jobtitle extends Person{
+    getjob =title=>{
+        return `${title}`;
+    }
+   }
+        
+     const PersonObj = new Person("Aung","Tun Tun","Yangon");
+     console.log(PersonObj);
+     console.log(PersonObj.firstname,PersonObj.lastname);//Aung Tun Tun
+     console.log(PersonObj.location);//Yangon
+     console.log(PersonObj.getfullname("Mr"));// Mr.Aung Tun Tun
+
+     const jobtitleObj =new Jobtitle("Hsu","Myat Chal","Mawlamyine");
+     console.log(jobtitleObj);//Jobtitle {getjob: ƒ}
+     console.log(jobtitleObj.getjob("Manager"));//Manager
+
+     console.log(jobtitleObj.firstname,jobtitleObj.lastname);//Hsu Myat Chal
+     console.log(jobtitleObj.location);//Mawlamyine
+     console.log(jobtitleObj.getfullname("MS"));//MS.Hsu Myat Chal
+
+
+  //   console.log(PersonObj.getjob("HR"));//l18classinheritance.html:45 Uncaught TypeError: PersonObj.getjob is not a function   at l18classinheritance.html:45:28
+
+
+  class User{
+    constructor(username,email){
+        this.username= username;
+        this.email=email;
+    }
+    login=()=>{
+        console.log("You are logged in")
+    }
+
+    logout(){
+      console.log("You are logged out");
+    }
+  }
+  class AdminUser extends User{
+    deleteuser(userobj){
+      //  console.log("Account Deleted");
+      userarrs = userarrs.filter(userarr=>userarr.username !== userobj.username);
+    }
+  }
+  const  useroneObj = new User("hnin","hninhnin@gmail.com");
+  const  usertwoObj = new User("aung aung","aungaung@gmail.com");
+  const  userthreeObj = new User("su su","susu@gmail.com");
+  
+  const adminuserObj = new AdminUser("kyaw kyaw","kyawkyaw@gmail.com");
+  console.log(useroneObj,usertwoObj,userthreeObj);
+  console.log(adminuserObj);
+  
+  let userarrs= [useroneObj,usertwoObj,userthreeObj,adminuserObj];
+  console.log(userarrs);//(4) [User, User, User, AdminUser]
+
+ adminuserObj.deleteuser(usertwoObj);
+ adminuserObj.deleteuser(adminuserObj);
+console.log(userarrs);//(3) [User, User, AdminUser]
+
+
+
+</script>
+</body>
+</html>
