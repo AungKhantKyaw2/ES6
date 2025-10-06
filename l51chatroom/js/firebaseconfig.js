@@ -1,0 +1,17 @@
+ // Import the functions you need from the SDKs you need
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+ // TODO: Add SDKs for Firebase products that you want to use
+ // https://firebase.google.com/docs/web/setup#available-libraries
+
+ // Your web app's Firebase configuration
+ const firebaseConfig = {
+   apiKey: "AIzaSyC_MbFFAnrfHhaUI95NoBr3ZmWslReCyL4",
+   authDomain: "my-es6-2-project.firebaseapp.com",
+   projectId: "my-es6-2-project",
+   storageBucket: "my-es6-2-project.firebasestorage.app",
+   messagingSenderId: "449768085897",
+   appId: "1:449768085897:web:b5340b87da0bbe8c7d2958"
+ };
+
+ // Initialize Firebase
+ const app = initializeApp(firebaseConfig);
