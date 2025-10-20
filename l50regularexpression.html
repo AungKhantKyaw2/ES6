@@ -193,6 +193,78 @@ console.log(/banana$/m.test(str12));//true
     console.log(regex21.test("hihi!"));//true
     console.log(regex21.test("he"));//false
 
+    //exe 22 Boundaries
+
+    const str22="I like to run every morning , but rushrunning is harder in summer.";
+    const regex22 = /\brun/gi;
+
+    console.log(str22.match(regex22)); // ['run'] //  match words starting with "run"
+
+    //exe 23
+
+    const str23="I am running, jumping and singing loudly";
+    const regex23 = /ing\b/gi;
+    console.log(str23.match(regex23)); //['ing', 'ing', 'ing']//  match words ending with "run"
+    
+    //exe 24
+    const str24="Look at that cat and scatter them.";
+    const regex24 = /\bat\b/gi;
+    console.log(str24.match(regex24)); //['at']
+
+    // exe 25
+    const str25="cat scatter category concatenate";
+    const regex25 = /\Bcat\B/gi;
+    console.log(str25.match(regex25)); //['cat', 'cat'] // from scatter and concatenate
+
+    //exe 26
+    const str26 = "word sword keyword.";
+    const regex26 =/\Bword/g;
+
+    console.log(str26.match(regex26));//['word', 'word'] // from sword and keyword
+
+    //exe 27
+
+    const str27 = "cat category catalog.";
+    const regex27 =/cat\B/g;
+
+    console.log(str27.match(regex27));//['word', 'word'] // from category and catelog , not in cat. because it should  be  the ending in the "cat"
+
+
+    //=> Extract email address
+
+    const str28 = "Contact us at support@gmail.com or sales@outlook.org";
+    const regex28 = /[a-zA-Z0-9_]+@[a-zA-z0-9_]+\.[a-zA-z)-9_]+/g;
+
+    const emails = str28.match(regex28);
+    console.log("Emails : ",emails);//['support@gmail.com', 'sales@outlook.org']
+
+    
+    //=>exe validate phone number format
+
+    const str29 = ["098-765-4321","091234567","555-abc-1234"];
+    const regex29 = /^\d{3}-\d{3}-\d{4}$/;
+
+    str29.forEach(phone =>{
+        if(regex29.test(phone)){
+            console.log(`${phone} is valid`);
+        }else{
+            console.log(`${phone} is invalid`);
+        }
+    })
+
+    //exe password format
+
+
+ 
+    const regex30 = /^[A-Za-z0-9@#$%]{8,}$/g;
+
+    const password = "abc12345ABC";
+    const check = regex30.test(password);
+    console.log(check ? "Valid Password Format!" :"Invalid Password Format");
+    
+    
+    // 21RE
+
 </script>
 </body>
 </html>
@@ -237,6 +309,11 @@ a{2,5}         // between 2 and 5
 
 (ab)    //group
 a|b     //a or b
+
+=>Boundaries
+
+\b          word boundaries
+\B          non-word boundaries
 
 -->
 

@@ -60,6 +60,7 @@
 
 }
 
+
 .username{
      font-weight: 600;
      color:#0d0d47;
@@ -70,4 +71,15 @@
     font-size: 11px;
     color:#aaa;
     margin-left: 5px;
+}
+
+
+.update-btns{
+     background-color: #03032f;
+     color:#fff;
+
+}
+
+.update-msg{
+     font-weight: 500;
 }
