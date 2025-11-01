@@ -1,5 +1,5 @@
 import { db } from "./firebaseconfig.js";
-import {collection,addDoc,onSnapshot,Timestamp,query,where} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+import {collection,addDoc,onSnapshot,Timestamp,query,where,orderBy} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 export class Chatroom{
 
 
@@ -34,7 +34,7 @@ export class Chatroom{
     //get chat messages
 
     getChats(callback){
-             this.unsubscribe = onSnapshot(query(this.chats,where('room',"==",this.room)),docSnap=>{
+             this.unsubscribe = onSnapshot(query(this.chats,where('room',"==",this.room),orderBy('createdAt')),docSnap=>{
 
                     docSnap.docChanges().forEach(item=>{
                         console.log(item);
