@@ -8,10 +8,12 @@ const updatemsg = document.querySelector(".update-msg");
 const newnameform = document.querySelector(".new-nameform");
 const chatlistgroup = document.querySelector(".chat-lists");
 const newchatform = document.querySelector(".new-chatform");
+const profilename = document.querySelector("#profilename");
 
 
 const username = localStorage.username ? localStorage.username :  "Guest";
-
+newnameform.name.placeholder = `username is ${username}`;
+profilename.textContent=username;
 
 
 // instance Chatroom obj  & Message UI
@@ -74,6 +76,10 @@ newnameform.addEventListener('submit',e=>{
 
     updatemsg.innerText =`Your name was updated to ${newname}`;
     setTimeout(()=>updatemsg.innerText='',3000);
+
+    newnameform.name.placeholder = `username is ${newname}`;
+profilename.textContent=username;
+
 });
 
 

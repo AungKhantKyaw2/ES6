@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
+    <script type="module" src="./js/authcheck.js"></script>   
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="./css/style.css" type="text/css" />
+
     <title>Chat Box</title>
+    </head>
 <body class="bg-light">
             <div class="container my-5 shadow-lg rounded-4 chat-containers">
                  <!-- sidebar -->
@@ -37,10 +39,24 @@
 
                  <main class="chat-mains  d-flex flex-column flex-grow-1">
                      <!-- header  -->
-                    <header class="border-bottom p-3 chat-headers  ">
-                         <h4 class="m-0"><i class="fa-solid fa-message"></i>Chat Box</h4>
-                    </header>
+                    <header class="border-bottom  d-flex justify-content-between align-items-center p-3 chat-headers  ">
+                         <h4 class="m-0"><i class="fa-solid fa-message"></i>Chat Box - <span class="roomtitle">abc</span></h4>
+                   
+                     <!-- profile button dropdown  -->
+                        <div class="dropdown">
+                             <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                  <i class="fa-solid fa-user-circle me-2"></i>
+                                  <span id="profilename">Guest</span>
+                             </button>
 
+                             <ul class="dropdown-menu">
+                                  <li><a href="./profile.html" class="dropdown-item"><i class="fa-solid fa-id-badge me-2"></i>View Profile</a></li>
+                             </ul>
+                        </div>
+                    </header>
+                    
+
+                  
 
                      <!-- chat message  -->
                       <div class="flex-grow-1 overflow-auto p-3 chat-contents">
@@ -79,3 +95,6 @@
     <script src="./js/MessageUI.js" type="module"></script> -->
 </body>
 </html>
+
+
+//21GO

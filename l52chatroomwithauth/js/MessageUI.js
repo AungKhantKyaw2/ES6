@@ -32,6 +32,30 @@ export class MessageUI{
 
          this.ul.innerHTML += htmllitag;
     }
+
+    userInfo(data){
+
+        
+        console.log(data);
+
+        const uid = data.uid;
+        const email = data.email;
+        const fullname = data.displayName;
+        const photourl = data.photoURL;
+        const createdtime = data.metadata.creationTime;
+          
+        //cdn 
+        const formatteddate= dateFns.format(new Date(createdtime),"dd MMM yyyy");
+
+        const html = `
+                <li class="list-group-item border-0"><img src="${photourl}" width="50" alt="Profile Picture"/></li> 
+                <li class="list-group-item border-0">UID : ${uid}</li> 
+                <li class="list-group-item border-0">Display Name: ${fullname}</li> 
+                <li class="list-group-item border-0">Email : ${email}</li> 
+                <li class="list-group-item border-0">Created At : ${formatteddate}</li> 
+        `;
+        this.ul.innerHTML = html;
+    }
 }
 
 

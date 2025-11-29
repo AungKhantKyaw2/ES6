@@ -93,3 +93,18 @@ Click "Project overview" > Project settings >General > click "web icon"
 
 
 ----------------------------------------------
+
+=>Deploy on Render.com
+
+
+render.com -> Dashboard -> NEw -> Static Site
+
+Build Command = leave blank
+
+Publish Directory = ./
+
+click "Deploy" btn.
+
+----------------------------------------------------------
+
+28FN 
